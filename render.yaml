@@ -4,8 +4,9 @@ services:
     name: tomato-live
     runtime: docker
     region: singapore
-    # Free (0.1 CPU) cannot keep up with 100 riders, see "Deploy" in the README.
-    plan: 0.5c-512mb
+    # Free is 0.1 CPU and too slow for 100 riders at once, see "Deploy" in the README.
+    # For a load test use 0.5c-512mb here and 0.5c-1g for the database.
+    plan: free
     healthCheckPath: /health
     envVars:
       - key: DATABASE_URL
@@ -35,6 +36,6 @@ services:
 databases:
   - name: tomato-db
     region: singapore
-    plan: 0.5c-1g # 0.1 CPU was too slow in our load test, see the README
+    plan: free
     postgresMajorVersion: "17"
     ipAllowList: []

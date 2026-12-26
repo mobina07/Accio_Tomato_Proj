@@ -118,7 +118,7 @@ Ops: `GET /api/ops/delays` (admin) classifies active orders as `KITCHEN_DELAY`, 
 
 `render.yaml` creates the web service, Postgres and Redis. In Render choose **New > Blueprint** and pick this repo.
 
-Do not use the free web or database plans for a load test. This is `scripts/simulate.ts` with 100 riders and 150 orders in 60 seconds (the pace of 300 orders in 2 minutes), run in Docker with CPU limits on one laptop:
+It uses free plans by default. They are fine for trying the API, but too slow for a load test; `render.yaml` names the plans to use for that. This is `scripts/simulate.ts` with 100 riders and 150 orders in 60 seconds (the pace of 300 orders in 2 minutes), run in Docker with CPU limits on one laptop:
 
 | App CPU | Postgres CPU | Delivered | READY to accepted, p50 / p95 | API latency p95 |
 |---|---|---|---|---|
