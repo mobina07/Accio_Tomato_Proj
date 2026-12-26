@@ -1,0 +1,8 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    { "label": "Start databases", "type": "shell", "command": "docker compose up -d --wait", "problemMatcher": [] },
+    { "label": "Run tests", "type": "shell", "command": "npm test", "group": "test", "dependsOn": "Start databases", "problemMatcher": [] },
+    { "label": "Run simulator", "type": "shell", "command": "npm run simulate", "problemMatcher": [] }
+  ]
+}
